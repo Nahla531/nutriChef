@@ -62,7 +62,7 @@ export const UI_MESSAGES = {
   errorTitle: 'Error',
   networkErrorTitle: 'Network Error',
   invalidRequestTitle: 'Invalid Request',
-  notFoundTitle: 'Not Found',
+  apiNotFoundTitle: 'Not Found',
   tooManyRequestsTitle: 'Too Many Requests',
   serverErrorTitle: 'Server Error',
   serviceUnavailableTitle: 'Service Unavailable',

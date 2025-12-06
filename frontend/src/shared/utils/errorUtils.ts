@@ -77,7 +77,7 @@ export function getErrorTitle(
         case 400:
           return UI_MESSAGES.invalidRequestTitle
         case 404:
-          return UI_MESSAGES.notFoundTitle
+          return UI_MESSAGES.apiNotFoundTitle
         case 429:
           return UI_MESSAGES.tooManyRequestsTitle
         case 500:

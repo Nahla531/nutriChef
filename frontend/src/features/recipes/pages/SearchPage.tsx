@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 
-import { ErrorMessage } from '@/shared/components/feedback/ErrorMessage'
 import { UI_MESSAGES } from '@/shared/constants/messages'
+import { ErrorMessage } from '@/shared/components/feedback/ErrorMessage'
 import { getErrorMessage, getErrorTitle } from '@/shared/utils/errorUtils'
 
 import { useSearchRecipesQuery } from '../api/recipesApi'

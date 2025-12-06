@@ -13,7 +13,7 @@ interface ErrorResponse {
 
 /**
  * Extract user-friendly error message from RTK Query error.
- * Priority: Backend message > Generic fallback
+ * Priority: Backend message > Client-side fallback > Generic fallback
  */
 export function getErrorMessage(
   error: FetchBaseQueryError | SerializedError | undefined
@@ -24,7 +24,6 @@ export function getErrorMessage(
 
   // Handle FetchBaseQueryError
   if ('status' in error) {
-    // PRIORITY 1: Use backend error message
     if (error.data && typeof error.data === 'object') {
       const backendError = error.data as ErrorResponse
       if (backendError.message) {
@@ -40,11 +39,11 @@ export function getErrorMessage(
     }
 
     if (status === 'PARSING_ERROR') {
-      return 'Failed to process server response. Please try again.'
+      return UI_MESSAGES.parsingError
     }
 
     if (status === 'TIMEOUT_ERROR') {
-      return 'Request timed out. Please check your connection and try again.'
+      return UI_MESSAGES.timeoutError
     }
   }
 
@@ -57,41 +56,41 @@ export function getErrorMessage(
 }
 
 /**
- * Get error title based on status code
+ * Get error title based on status code or error type
  */
 export function getErrorTitle(
   error: FetchBaseQueryError | SerializedError | undefined
 ): string {
   if (!error) {
-    return 'Error'
+    return UI_MESSAGES.errorTitle
   }
 
   if ('status' in error) {
     const status = error.status
 
     if (status === 'FETCH_ERROR') {
-      return 'Network Error'
+      return UI_MESSAGES.networkErrorTitle
     }
 
     if (typeof status === 'number') {
       switch (status) {
         case 400:
-          return 'Invalid Request'
+          return UI_MESSAGES.invalidRequestTitle
         case 404:
-          return 'Not Found'
+          return UI_MESSAGES.notFoundTitle
         case 429:
-          return 'Too Many Requests'
+          return UI_MESSAGES.tooManyRequestsTitle
         case 500:
-          return 'Server Error'
+          return UI_MESSAGES.serverErrorTitle
         case 502:
         case 503:
         case 504:
-          return 'Service Unavailable'
+          return UI_MESSAGES.serviceUnavailableTitle
         default:
-          return 'Error'
+          return UI_MESSAGES.errorTitle
       }
     }
   }
 
-  return 'Error'
+  return UI_MESSAGES.errorTitle
 }

@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 
 import { APP_ROUTES } from '@/app/config/routes'
 import { UI_MESSAGES } from '@/shared/constants/messages'
+import { ErrorLogger } from '@/shared/services/errorLogger'
 
 interface ErrorBoundaryProps {
   children: ReactNode
@@ -28,7 +29,8 @@ export class ErrorBoundary extends Component<
   }
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    console.error('ErrorBoundary caught an error:', error, errorInfo)
+    // Log error to monitoring service
+    ErrorLogger.logComponentError(error, errorInfo)
   }
 
   handleReset = () => {

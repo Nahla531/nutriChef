@@ -55,6 +55,17 @@ export const UI_MESSAGES = {
   // Errors
   genericError: 'Something went wrong. Please try again.',
   networkError: 'Network error. Please check your connection.',
+  parsingError: 'Failed to process server response. Please try again.',
+  timeoutError: 'Request timed out. Please check your connection and try again.',
+
+  // Error Titles
+  errorTitle: 'Error',
+  networkErrorTitle: 'Network Error',
+  invalidRequestTitle: 'Invalid Request',
+  notFoundTitle: 'Not Found',
+  tooManyRequestsTitle: 'Too Many Requests',
+  serverErrorTitle: 'Server Error',
+  serviceUnavailableTitle: 'Service Unavailable',
 
   // Error Pages
   notFoundTitle: 'Page Not Found',

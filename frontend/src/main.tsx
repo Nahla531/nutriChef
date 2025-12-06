@@ -5,7 +5,7 @@ import { RouterProvider } from 'react-router-dom'
 
 import { router } from './app/routes'
 import { store } from './app/store'
-import { ErrorBoundary } from './shared/components/ErrorBoundary'
+import { ErrorBoundary } from './shared/components/boundaries/ErrorBoundary'
 
 import './index.css'
 

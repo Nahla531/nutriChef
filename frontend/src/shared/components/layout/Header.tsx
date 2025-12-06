@@ -9,7 +9,7 @@ export function Header() {
       <nav className="max-w-7xl mx-auto px-4 py-4">
         <Link
           to={APP_ROUTES.home}
-          className="text-2xl font-bold text-green-600 hover:text-green-700 focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2 rounded transition-colors"
+          className="text-2xl font-bold text-green-600 hover:text-green-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:ring-offset-2 rounded transition-colors"
           aria-label={`${UI_MESSAGES.appName} - Go to home page`}
         >
           {UI_MESSAGES.appName}

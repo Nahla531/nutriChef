@@ -23,8 +23,7 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
         {image ? (
           <img
             src={image}
-            alt=""
-            aria-hidden="true"
+            alt={title}
             className="w-full h-full object-cover"
             loading="lazy"
           />
@@ -51,9 +50,7 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
         )}
       </div>
 
-      {/* Content - flexible height */}
       <div className="p-4 flex flex-col flex-1">
-        {/* Title - fixed height */}
         <h3
           id={`recipe-title-${id}`}
           className="font-semibold text-lg text-gray-900 mb-4 line-clamp-2 min-h-[3.5rem] group-hover:text-green-700 transition-colors"
@@ -61,7 +58,6 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
           {title}
         </h3>
 
-        {/* Bottom row - pushed to bottom */}
         <div className="flex items-center justify-between mt-auto">
           {totalCalories ? (
             <span

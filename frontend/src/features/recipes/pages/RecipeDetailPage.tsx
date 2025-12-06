@@ -1,9 +1,9 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
 import { APP_ROUTES } from '@/app/config/routes'
-import { ErrorMessage } from '@/shared/components/feedback/ErrorMessage'
 import { UI_MESSAGES } from '@/shared/constants/messages'
+import { ErrorMessage } from '@/shared/components/feedback/ErrorMessage'
 import { getErrorMessage, getErrorTitle } from '@/shared/utils/errorUtils'
 
 import { useGetRecipeDetailQuery } from '../api/recipesApi'
@@ -98,8 +98,9 @@ export function RecipeDetailPage() {
             {recipe.image ? (
               <img
                 src={recipe.image}
-                alt={recipe.title}
+                alt={`${recipe.title} - Recipe photo`}
                 className="w-full h-96 object-cover rounded-lg"
+                loading="eager"
               />
             ) : (
               <div className="w-full h-96 bg-orange-500 rounded-lg flex items-center justify-center">

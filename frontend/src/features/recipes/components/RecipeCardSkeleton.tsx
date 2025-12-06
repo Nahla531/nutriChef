@@ -8,7 +8,6 @@ export function RecipeCardSkeleton() {
     >
       <span className="sr-only">Loading recipe...</span>
 
-      {/* Image area with time badge */}
       <div className="relative h-48 w-full flex-shrink-0">
         <Skeleton className="h-full w-full rounded-none" />
         <Skeleton className="absolute top-2 right-2 h-6 w-14 rounded-full" />
@@ -20,7 +19,6 @@ export function RecipeCardSkeleton() {
           <Skeleton className="h-5 w-2/3" />
         </div>
 
-        {/* Bottom row: Calories badge + View Details */}
         <div className="flex items-center justify-between mt-auto">
           <Skeleton className="h-7 w-20 rounded-full" />
           <Skeleton className="h-4 w-24" />

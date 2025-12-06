@@ -57,7 +57,6 @@ export function SearchBar({ onSearch, isLoading = false }: SearchBarProps) {
         <legend className="sr-only">Search for recipes</legend>
 
         <div className="space-y-4">
-          {/* Recipe search - required */}
           <div>
             <label
               htmlFor="search-query"
@@ -80,7 +79,6 @@ export function SearchBar({ onSearch, isLoading = false }: SearchBarProps) {
             </small>
           </div>
 
-          {/* Exclude ingredients - optional */}
           <div>
             <label
               htmlFor="exclude-ingredients"
@@ -107,7 +105,6 @@ export function SearchBar({ onSearch, isLoading = false }: SearchBarProps) {
             </small>
           </div>
 
-          {/* Submit button */}
           <button
             type="submit"
             disabled={isLoading}

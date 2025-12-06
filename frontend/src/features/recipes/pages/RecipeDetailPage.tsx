@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router-dom'
 import { APP_ROUTES } from '@/app/config/routes'
 import { UI_MESSAGES } from '@/shared/constants/messages'
 import { ErrorMessage } from '@/shared/components/feedback/ErrorMessage'
+import { FullScreenLoader } from '@/shared/components/feedback/FullScreenLoader'
 import { getErrorMessage, getErrorTitle } from '@/shared/utils/errorUtils'
 
 import { useGetRecipeDetailQuery } from '../api/recipesApi'
@@ -48,13 +49,7 @@ export function RecipeDetailPage() {
   }, [recipe, excludedIds])
 
   if (isLoading) {
-    return (
-      <div className="bg-gray-50 min-h-screen">
-        <div className="max-w-7xl mx-auto p-6">
-          <p className="text-lg text-gray-800">{UI_MESSAGES.loadingRecipe}</p>
-        </div>
-      </div>
-    )
+    return <FullScreenLoader message={UI_MESSAGES.loadingRecipe} />
   }
 
   if (error || !recipe) {
@@ -89,112 +84,103 @@ export function RecipeDetailPage() {
           {UI_MESSAGES.backToSearch}
         </Link>
 
-        {/* Two-column layout */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Left column - Recipe content */}
-        <div className="lg:col-span-2 space-y-6">
-          {/* Hero image */}
-          <div className="relative">
-            {recipe.image ? (
-              <img
-                src={recipe.image}
-                alt={`${recipe.title} - Recipe photo`}
-                className="w-full h-96 object-cover rounded-lg"
-                loading="eager"
-              />
-            ) : (
-              <div className="w-full h-96 bg-orange-500 rounded-lg flex items-center justify-center">
-                <span className="text-white text-6xl font-bold">
-                  {recipe.title.charAt(0).toUpperCase()}
-                </span>
+          <div className="lg:col-span-2 space-y-6">
+            <div className="relative">
+              {recipe.image ? (
+                <img
+                  src={recipe.image}
+                  alt={`${recipe.title} - Recipe photo`}
+                  className="w-full h-96 object-cover rounded-lg"
+                  loading="eager"
+                />
+              ) : (
+                <div className="w-full h-96 bg-orange-500 rounded-lg flex items-center justify-center">
+                  <span className="text-white text-6xl font-bold">
+                    {recipe.title.charAt(0).toUpperCase()}
+                  </span>
+                </div>
+              )}
+            </div>
+
+            <div>
+              <h1 className="text-3xl font-bold text-gray-900 mb-3">
+                {recipe.title}
+              </h1>
+
+              <div className="flex flex-wrap gap-4 text-base text-gray-700 font-medium">
+                {recipe.readyInMinutes && (
+                  <span className="flex items-center gap-1">
+                    🕐 {recipe.readyInMinutes} mins
+                  </span>
+                )}
+                {recipe.servings && (
+                  <span className="flex items-center gap-1">
+                    🍽️ {recipe.servings} servings
+                  </span>
+                )}
               </div>
+            </div>
+
+            {recipe.summary && (
+              <section>
+                <h2 className="text-2xl font-semibold text-gray-900 mb-3">
+                  {UI_MESSAGES.overview}
+                </h2>
+                <div
+                  className="text-base text-gray-800 leading-relaxed prose prose-base max-w-none"
+                  dangerouslySetInnerHTML={{ __html: recipe.summary }}
+                />
+              </section>
+            )}
+
+            {recipe.instructions && (
+              <section>
+                <h2 className="text-2xl font-semibold text-gray-900 mb-3">
+                  {UI_MESSAGES.instructions}
+                </h2>
+                <div
+                  className="text-base text-gray-800 leading-relaxed prose prose-base max-w-none"
+                  dangerouslySetInnerHTML={{ __html: recipe.instructions }}
+                />
+              </section>
             )}
           </div>
 
-          {/* Title and meta */}
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900 mb-3">
-              {recipe.title}
-            </h1>
-
-            <div className="flex flex-wrap gap-4 text-base text-gray-700 font-medium">
-              {recipe.readyInMinutes && (
-                <span className="flex items-center gap-1">
-                  🕐 {recipe.readyInMinutes} mins
-                </span>
-              )}
-              {recipe.servings && (
-                <span className="flex items-center gap-1">
-                  🍽️ {recipe.servings} servings
-                </span>
-              )}
-            </div>
-          </div>
-
-          {/* Overview */}
-          {recipe.summary && (
-            <section>
-              <h2 className="text-2xl font-semibold text-gray-900 mb-3">
-                {UI_MESSAGES.overview}
-              </h2>
-              <div
-                className="text-base text-gray-800 leading-relaxed prose prose-base max-w-none"
-                dangerouslySetInnerHTML={{ __html: recipe.summary }}
-              />
-            </section>
-          )}
-
-          {/* Instructions */}
-          {recipe.instructions && (
-            <section>
-              <h2 className="text-2xl font-semibold text-gray-900 mb-3">
-                {UI_MESSAGES.instructions}
-              </h2>
-              <div
-                className="text-base text-gray-800 leading-relaxed prose prose-base max-w-none"
-                dangerouslySetInnerHTML={{ __html: recipe.instructions }}
-              />
-            </section>
-          )}
-        </div>
-
-        {/* Right column - Nutrition & Ingredients */}
-        <div className="space-y-6">
-          {/* Nutrition Facts Card */}
-          <CaloriesSummary
-            totalCalories={adjustedCalories}
-            hasExclusions={excludedIds.length > 0}
-          />
-
-          {/* Ingredients Card */}
-          <div className="bg-white rounded-lg shadow p-6">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-xl font-semibold text-gray-900">
-                {UI_MESSAGES.ingredientsTitle}
-              </h2>
-              {excludedIds.length > 0 && (
-                <button
-                  onClick={handleResetExclusions}
-                  className="text-sm font-semibold text-green-700 hover:text-green-900 hover:underline focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2 rounded"
-                >
-                  {UI_MESSAGES.resetAll}
-                </button>
-              )}
-            </div>
-
-            <p className="text-sm text-gray-700 italic mb-4">
-              {UI_MESSAGES.excludeIngredientsInstructions}
-            </p>
-
-            <IngredientList
-              ingredients={recipe.ingredients}
-              excludedIds={excludedIds}
-              onToggle={handleToggleIngredient}
+          <div className="space-y-6">
+            <CaloriesSummary
+              totalCalories={adjustedCalories}
+              hasExclusions={excludedIds.length > 0}
             />
+
+            <div className="bg-white rounded-lg shadow p-6">
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-xl font-semibold text-gray-900">
+                  {UI_MESSAGES.ingredientsTitle}
+                </h2>
+                {excludedIds.length > 0 && (
+                  <button
+                    onClick={handleResetExclusions}
+                    className="text-sm font-semibold text-green-700 hover:text-green-900 hover:underline focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2 rounded"
+                  >
+                    {UI_MESSAGES.resetAll}
+                  </button>
+                )}
+              </div>
+
+              <p className="text-sm text-gray-700 italic mb-4">
+                {UI_MESSAGES.excludeIngredientsInstructions}
+              </p>
+
+              <IngredientList
+                ingredients={recipe.ingredients}
+                excludedIds={excludedIds}
+                onToggle={handleToggleIngredient}
+              />
+            </div>
           </div>
         </div>
       </div>
-    </div>
     </div>
   )
 }

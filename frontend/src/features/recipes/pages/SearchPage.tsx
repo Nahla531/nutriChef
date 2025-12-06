@@ -1,7 +1,8 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, useEffect } from 'react'
 
 import { UI_MESSAGES } from '@/shared/constants/messages'
 import { ErrorMessage } from '@/shared/components/feedback/ErrorMessage'
+import { LoadingSpinner } from '@/shared/components/feedback/LoadingSpinner'
 import { getErrorMessage, getErrorTitle } from '@/shared/utils/errorUtils'
 
 import { useSearchRecipesQuery } from '../api/recipesApi'
@@ -60,6 +61,15 @@ export function SearchPage() {
     handleSearch(query, excludeList)
   }
 
+  // Update page title based on search
+  useEffect(() => {
+    if (query && hasSearched) {
+      document.title = `${query} - Recipes | NutriChef`
+    } else {
+      document.title = 'Find Healthy Recipes | NutriChef'
+    }
+  }, [query, hasSearched])
+
   return (
     <div className="max-w-7xl mx-auto p-6 space-y-8">
       <h1 className="text-3xl font-bold text-gray-900">
@@ -89,8 +99,9 @@ export function SearchPage() {
           <button
             onClick={handleLoadMore}
             disabled={isFetching}
-            className="bg-green-700 text-white font-semibold py-3 px-8 rounded-lg hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-green-700 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="bg-green-700 text-white font-semibold py-3 px-8 rounded-lg hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-green-700 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2 mx-auto"
           >
+            {isFetching && <LoadingSpinner size="small" className="text-white" />}
             {isFetching ? 'Loading...' : 'Load More'}
           </button>
 

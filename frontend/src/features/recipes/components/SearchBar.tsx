@@ -2,6 +2,7 @@ import type { FormEvent } from 'react'
 import { useEffect, useState } from 'react'
 
 import { UI_MESSAGES } from '@/shared/constants/messages'
+import { LoadingSpinner } from '@/shared/components/feedback/LoadingSpinner'
 import { useDebounce } from '@/shared/hooks/useDebounce'
 
 interface SearchBarProps {
@@ -57,6 +58,7 @@ export function SearchBar({ onSearch, isLoading = false }: SearchBarProps) {
         <legend className="sr-only">Search for recipes</legend>
 
         <div className="space-y-4">
+          {/* Recipe search - required */}
           <div>
             <label
               htmlFor="search-query"
@@ -79,6 +81,7 @@ export function SearchBar({ onSearch, isLoading = false }: SearchBarProps) {
             </small>
           </div>
 
+          {/* Exclude ingredients - optional */}
           <div>
             <label
               htmlFor="exclude-ingredients"
@@ -105,11 +108,13 @@ export function SearchBar({ onSearch, isLoading = false }: SearchBarProps) {
             </small>
           </div>
 
+          {/* Submit button */}
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full bg-green-700 text-white font-semibold py-3 px-4 rounded-lg hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-green-700 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="w-full bg-green-700 text-white font-semibold py-3 px-4 rounded-lg hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-green-700 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
           >
+            {isLoading && <LoadingSpinner size="small" className="text-white" />}
             {isLoading ? UI_MESSAGES.searchingButton : UI_MESSAGES.searchButton}
           </button>
         </div>

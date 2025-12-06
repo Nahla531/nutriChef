@@ -10,6 +10,7 @@ import com.nutriChef.api.dto.response.RecipeSearchResponse;
 import com.nutriChef.api.dto.spoonacular.SpoonacularRecipeInformation;
 import com.nutriChef.api.dto.spoonacular.SpoonacularRecipeSearchResponse;
 import com.nutriChef.api.dto.spoonacular.SpoonacularRecipeSearchResult;
+import com.nutriChef.api.exception.RecipeNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.Collections;
@@ -68,6 +69,9 @@ public class RecipeService {
      */
     public RecipeDetailResponse getRecipeDetail(long recipeId) {
         SpoonacularRecipeInformation external = spoonacularClient.getRecipeInformation(recipeId);
+        if (external == null || external.id() == null) {
+            throw new RecipeNotFoundException(recipeId);
+        }
         List<IngredientResponse> ingredients = mapToIngredientResponses(external);
         Double totalCalories = calorieService.calculateTotalCalories(ingredients);
         return mapToRecipeDetailResponse(external, ingredients, totalCalories);
@@ -81,6 +85,9 @@ public class RecipeService {
      */
     public RecipeDetailResponse excludeIngredients(long recipeId, RecipeExcludeIngredientsRequest request) {
         SpoonacularRecipeInformation external = spoonacularClient.getRecipeInformation(recipeId);
+        if (external == null || external.id() == null) {
+            throw new RecipeNotFoundException(recipeId);
+        }
 
         List<IngredientResponse> allIngredients = mapToIngredientResponses(external);
         Set<Long> excludedIds = request.excludeIngredientIds() == null
@@ -112,6 +119,7 @@ public class RecipeService {
                 result.title(),
                 result.image(),
                 null, // summary is not present in complexSearch results; can be enriched later if needed
+                result.readyInMinutes(),
                 totalCalories
         );
     }

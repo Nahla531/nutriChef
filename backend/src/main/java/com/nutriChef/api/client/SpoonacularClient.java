@@ -52,6 +52,7 @@ public class SpoonacularClient {
                         .queryParam("number", number)
                         .queryParam("offset", offset)
                         .queryParam("addRecipeNutrition", true)
+                        .queryParam("addRecipeInformation", true)
                         .queryParamIfPresent(
                                 "excludeIngredients",
                                 Optional.ofNullable(excludeIngredients)

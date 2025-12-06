@@ -24,7 +24,7 @@ public class CalorieService {
      * Extract calories from a list of Spoonacular nutrients.
      *
      * @param nutrients list of nutrients from Spoonacular
-     * @return calories amount if found, otherwise null
+     * @return calories amount if found and finite, otherwise null
      */
     public Double extractCalories(List<SpoonacularNutrient> nutrients) {
         if (nutrients == null) {
@@ -34,6 +34,8 @@ public class CalorieService {
                 .filter(nutrient -> CALORIES_NAME.equalsIgnoreCase(nutrient.name()))
                 .findFirst()
                 .map(SpoonacularNutrient::amount)
+                // Guard against NaN / Infinity coming from the external API
+                .filter(amount -> amount != null && Double.isFinite(amount))
                 .orElse(null);
     }
 
@@ -71,7 +73,7 @@ public class CalorieService {
      * Calculate total calories from a list of IngredientResponse.
      *
      * @param ingredients list of ingredients with per-ingredient calories
-     * @return sum of calories (0.0 if list is empty)
+     * @return sum of calories (0.0 if list is empty or no valid values)
      */
     public Double calculateTotalCalories(List<IngredientResponse> ingredients) {
         if (ingredients == null || ingredients.isEmpty()) {
@@ -80,6 +82,8 @@ public class CalorieService {
         return ingredients.stream()
                 .map(IngredientResponse::calories)
                 .filter(Objects::nonNull)
+                // Ignore NaN / Infinity values defensively
+                .filter(Double::isFinite)
                 .mapToDouble(Double::doubleValue)
                 .sum();
     }

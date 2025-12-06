@@ -8,6 +8,7 @@ public record SpoonacularRecipeSearchResult(
         Long id,
         String title,
         String image,
+        Integer readyInMinutes,
         SpoonacularNutrition nutrition
 ) {}
 

@@ -1,0 +1,182 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`IngredientList renders empty state correctly 1`] = `
+<div>
+  <p
+    class="text-gray-700 text-base"
+  >
+    No ingredients available.
+  </p>
+</div>
+`;
+
+exports[`IngredientList renders ingredients correctly 1`] = `
+<div>
+  <ul
+    class="space-y-3 max-h-96 overflow-y-auto"
+    role="list"
+  >
+    <li
+      class="flex items-start gap-3"
+    >
+      <input
+        aria-label="Exclude Chicken Breast"
+        checked=""
+        class="mt-1 h-5 w-5 text-green-600 rounded focus:ring-2 focus:ring-green-600 focus:ring-offset-2 border-gray-400"
+        id="ingredient-1"
+        type="checkbox"
+      />
+      <label
+        class="flex-1 cursor-pointer"
+        for="ingredient-1"
+      >
+        <div
+          class="flex items-baseline justify-between gap-2"
+        >
+          <span
+            class="text-base text-gray-900 font-medium"
+          >
+            Chicken Breast
+          </span>
+          <span
+            class="text-sm font-semibold text-gray-700"
+          >
+            330
+             cal
+          </span>
+        </div>
+        <span
+          class="text-sm text-gray-600"
+        >
+          200
+           
+          g
+        </span>
+      </label>
+    </li>
+    <li
+      class="flex items-start gap-3"
+    >
+      <input
+        aria-label="Exclude Pasta"
+        checked=""
+        class="mt-1 h-5 w-5 text-green-600 rounded focus:ring-2 focus:ring-green-600 focus:ring-offset-2 border-gray-400"
+        id="ingredient-2"
+        type="checkbox"
+      />
+      <label
+        class="flex-1 cursor-pointer"
+        for="ingredient-2"
+      >
+        <div
+          class="flex items-baseline justify-between gap-2"
+        >
+          <span
+            class="text-base text-gray-900 font-medium"
+          >
+            Pasta
+          </span>
+          <span
+            class="text-sm font-semibold text-gray-700"
+          >
+            131
+             cal
+          </span>
+        </div>
+        <span
+          class="text-sm text-gray-600"
+        >
+          100
+           
+          g
+        </span>
+      </label>
+    </li>
+  </ul>
+</div>
+`;
+
+exports[`IngredientList renders with excluded ingredients correctly 1`] = `
+<div>
+  <ul
+    class="space-y-3 max-h-96 overflow-y-auto"
+    role="list"
+  >
+    <li
+      class="flex items-start gap-3"
+    >
+      <input
+        aria-label="Include Chicken Breast"
+        class="mt-1 h-5 w-5 text-green-600 rounded focus:ring-2 focus:ring-green-600 focus:ring-offset-2 border-gray-400"
+        id="ingredient-1"
+        type="checkbox"
+      />
+      <label
+        class="flex-1 cursor-pointer"
+        for="ingredient-1"
+      >
+        <div
+          class="flex items-baseline justify-between gap-2"
+        >
+          <span
+            class="text-base text-gray-500 line-through"
+          >
+            Chicken Breast
+          </span>
+          <span
+            class="text-sm font-semibold text-gray-500"
+          >
+            330
+             cal
+          </span>
+        </div>
+        <span
+          class="text-sm text-gray-600"
+        >
+          200
+           
+          g
+        </span>
+      </label>
+    </li>
+    <li
+      class="flex items-start gap-3"
+    >
+      <input
+        aria-label="Exclude Pasta"
+        checked=""
+        class="mt-1 h-5 w-5 text-green-600 rounded focus:ring-2 focus:ring-green-600 focus:ring-offset-2 border-gray-400"
+        id="ingredient-2"
+        type="checkbox"
+      />
+      <label
+        class="flex-1 cursor-pointer"
+        for="ingredient-2"
+      >
+        <div
+          class="flex items-baseline justify-between gap-2"
+        >
+          <span
+            class="text-base text-gray-900 font-medium"
+          >
+            Pasta
+          </span>
+          <span
+            class="text-sm font-semibold text-gray-700"
+          >
+            131
+             cal
+          </span>
+        </div>
+        <span
+          class="text-sm text-gray-600"
+        >
+          100
+           
+          g
+        </span>
+      </label>
+    </li>
+  </ul>
+</div>
+`;

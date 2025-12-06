@@ -1,3 +1,15 @@
-// Debounce hook for search input
-// TODO: Debounce value changes (300-500ms)
+import { useEffect, useState } from 'react'
 
+export function useDebounce<T>(value: T, delay: number = 300): T {
+  const [debouncedValue, setDebouncedValue] = useState<T>(value)
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedValue(value)
+    }, delay)
+
+    return () => clearTimeout(timer)
+  }, [value, delay])
+
+  return debouncedValue
+}

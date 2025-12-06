@@ -1,3 +1,16 @@
-// Redux store configuration
-// TODO: Configure store with reducers and RTK Query middleware
+import { configureStore } from '@reduxjs/toolkit'
 
+import { recipesApi } from '@/features/recipes/api/recipesApi'
+import recipesReducer from '@/features/recipes/slices/recipesSlice'
+
+export const store = configureStore({
+  reducer: {
+    [recipesApi.reducerPath]: recipesApi.reducer,
+    recipes: recipesReducer,
+  },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(recipesApi.middleware),
+})
+
+export type RootState = ReturnType<typeof store.getState>
+export type AppDispatch = typeof store.dispatch

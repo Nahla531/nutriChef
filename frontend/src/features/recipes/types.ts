@@ -1,4 +1,5 @@
 /**
+ * TypeScript types matching backend DTOs
  * Keep in sync with: backend/src/main/java/com/nutriChef/api/dto/
  */
 
@@ -50,6 +51,7 @@ export interface RecipeBasic {
   title: string
   image: string | null
   summary: string | null
+  readyInMinutes: number | null
   totalCalories: number | null
 }
 

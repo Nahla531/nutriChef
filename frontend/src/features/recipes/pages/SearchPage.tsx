@@ -6,8 +6,8 @@ import { LoadingSpinner } from '@/shared/components/feedback/LoadingSpinner'
 import { getErrorMessage, getErrorTitle } from '@/shared/utils/errorUtils'
 
 import { useSearchRecipesQuery } from '../api/recipesApi'
-import { RecipeGrid } from '../components/RecipeGrid'
-import { SearchBar } from '../components/SearchBar'
+import { RecipeGrid } from '../components/RecipeGrid/RecipeGrid'
+import { SearchBar } from '../components/SearchBar/SearchBar'
 import type { RecipeBasic } from '../types'
 
 const RESULTS_PER_PAGE = 10

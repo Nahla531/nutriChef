@@ -1,9 +1,8 @@
 import { UI_MESSAGES } from '@/shared/constants/messages'
 
-import type { RecipeBasic } from '../types'
-
-import { RecipeCard } from './RecipeCard'
-import { RecipeCardSkeleton } from './RecipeCardSkeleton'
+import { RecipeCard } from '../RecipeCard/RecipeCard'
+import { RecipeCardSkeleton } from '../RecipeCardSkeleton/RecipeCardSkeleton'
+import type { RecipeBasic } from '../../types'
 
 interface RecipeGridProps {
   recipes: RecipeBasic[]
@@ -59,3 +58,4 @@ export function RecipeGrid({
     </section>
   )
 }
+

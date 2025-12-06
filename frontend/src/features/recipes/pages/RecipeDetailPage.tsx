@@ -8,8 +8,8 @@ import { FullScreenLoader } from '@/shared/components/feedback/FullScreenLoader'
 import { getErrorMessage, getErrorTitle } from '@/shared/utils/errorUtils'
 
 import { useGetRecipeDetailQuery } from '../api/recipesApi'
-import { CaloriesSummary } from '../components/CaloriesSummary'
-import { IngredientList } from '../components/IngredientList'
+import { CaloriesSummary } from '../components/CaloriesSummary/CaloriesSummary'
+import { IngredientList } from '../components/IngredientList/IngredientList'
 
 export function RecipeDetailPage() {
   const { id } = useParams<{ id: string }>()
@@ -48,6 +48,26 @@ export function RecipeDetailPage() {
     )
   }, [recipe, excludedIds])
 
+  // Update page title and meta when recipe loads
+  useEffect(() => {
+    if (recipe) {
+      document.title = `${recipe.title} | NutriChef`
+
+      // Update meta description
+      const metaDescription = document.querySelector('meta[name="description"]')
+      if (metaDescription) {
+        const calories = recipe.totalCalories
+          ? `${Math.round(recipe.totalCalories)} calories`
+          : ''
+        const time = recipe.readyInMinutes
+          ? `Ready in ${recipe.readyInMinutes} min`
+          : ''
+        const description = [calories, time].filter(Boolean).join(' · ')
+        metaDescription.setAttribute('content', description || recipe.title)
+      }
+    }
+  }, [recipe])
+
   if (isLoading) {
     return <FullScreenLoader message={UI_MESSAGES.loadingRecipe} />
   }
@@ -84,8 +104,11 @@ export function RecipeDetailPage() {
           {UI_MESSAGES.backToSearch}
         </Link>
 
+        {/* Two-column layout */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* Left column - Recipe content */}
           <div className="lg:col-span-2 space-y-6">
+            {/* Hero image */}
             <div className="relative">
               {recipe.image ? (
                 <img
@@ -103,6 +126,7 @@ export function RecipeDetailPage() {
               )}
             </div>
 
+            {/* Title and meta */}
             <div>
               <h1 className="text-3xl font-bold text-gray-900 mb-3">
                 {recipe.title}
@@ -122,6 +146,7 @@ export function RecipeDetailPage() {
               </div>
             </div>
 
+            {/* Overview */}
             {recipe.summary && (
               <section>
                 <h2 className="text-2xl font-semibold text-gray-900 mb-3">
@@ -134,6 +159,7 @@ export function RecipeDetailPage() {
               </section>
             )}
 
+            {/* Instructions */}
             {recipe.instructions && (
               <section>
                 <h2 className="text-2xl font-semibold text-gray-900 mb-3">
@@ -147,12 +173,15 @@ export function RecipeDetailPage() {
             )}
           </div>
 
+          {/* Right column - Nutrition & Ingredients */}
           <div className="space-y-6">
+            {/* Nutrition Facts Card */}
             <CaloriesSummary
               totalCalories={adjustedCalories}
               hasExclusions={excludedIds.length > 0}
             />
 
+            {/* Ingredients Card */}
             <div className="bg-white rounded-lg shadow p-6">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-xl font-semibold text-gray-900">

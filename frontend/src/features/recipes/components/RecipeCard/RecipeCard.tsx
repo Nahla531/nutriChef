@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { APP_ROUTES } from '@/app/config/routes'
 import { UI_MESSAGES } from '@/shared/constants/messages'
 
-import type { RecipeBasic } from '../types'
+import type { RecipeBasic } from '../../types'
 
 interface RecipeCardProps {
   recipe: RecipeBasic
@@ -50,7 +50,9 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
         )}
       </div>
 
+      {/* Content - flexible height */}
       <div className="p-4 flex flex-col flex-1">
+        {/* Title - fixed height */}
         <h3
           id={`recipe-title-${id}`}
           className="font-semibold text-lg text-gray-900 mb-4 line-clamp-2 min-h-[3.5rem] group-hover:text-green-700 transition-colors"
@@ -58,6 +60,7 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
           {title}
         </h3>
 
+        {/* Bottom row - pushed to bottom */}
         <div className="flex items-center justify-between mt-auto">
           {totalCalories ? (
             <span
@@ -78,3 +81,4 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
     </Link>
   )
 }
+

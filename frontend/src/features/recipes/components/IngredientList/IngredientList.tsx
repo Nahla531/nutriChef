@@ -1,6 +1,6 @@
 import { UI_MESSAGES } from '@/shared/constants/messages'
 
-import type { Ingredient } from '../types'
+import type { Ingredient } from '../../types'
 
 interface IngredientListProps {
   ingredients: Ingredient[]
@@ -78,3 +78,4 @@ export function IngredientList({
     </ul>
   )
 }
+

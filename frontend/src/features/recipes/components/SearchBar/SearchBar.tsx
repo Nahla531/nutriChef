@@ -122,3 +122,4 @@ export function SearchBar({ onSearch, isLoading = false }: SearchBarProps) {
     </form>
   )
 }
+

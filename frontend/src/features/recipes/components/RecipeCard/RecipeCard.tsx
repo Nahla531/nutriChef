@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import { APP_ROUTES } from '@/app/config/routes'
@@ -11,6 +12,8 @@ interface RecipeCardProps {
 
 export function RecipeCard({ recipe }: RecipeCardProps) {
   const { id, title, image, totalCalories, readyInMinutes } = recipe
+  const [imageError, setImageError] = useState(false)
+  const showPlaceholder = !image || imageError
 
   return (
     <Link
@@ -18,16 +21,8 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
       aria-labelledby={`recipe-title-${id}`}
       className="bg-white rounded-lg shadow overflow-hidden hover:shadow-xl transition-all hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2 flex flex-col w-full group"
     >
-      {/* Image area with time badge - fixed height */}
       <div className="relative h-48 w-full flex-shrink-0">
-        {image ? (
-          <img
-            src={image}
-            alt={title}
-            className="w-full h-full object-cover"
-            loading="lazy"
-          />
-        ) : (
+        {showPlaceholder ? (
           <div
             className="w-full h-full bg-orange-500 flex items-center justify-center"
             aria-hidden="true"
@@ -36,6 +31,17 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
               {title.charAt(0).toUpperCase()}
             </span>
           </div>
+        ) : (
+          <img
+            src={image}
+            alt={title}
+            className="w-full h-full object-cover"
+            width={400}
+            height={192}
+            loading="lazy"
+            decoding="async"
+            onError={() => setImageError(true)}
+          />
         )}
 
         {readyInMinutes && (
@@ -50,9 +56,7 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
         )}
       </div>
 
-      {/* Content - flexible height */}
       <div className="p-4 flex flex-col flex-1">
-        {/* Title - fixed height */}
         <h3
           id={`recipe-title-${id}`}
           className="font-semibold text-lg text-gray-900 mb-4 line-clamp-2 min-h-[3.5rem] group-hover:text-green-700 transition-colors"
@@ -60,7 +64,6 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
           {title}
         </h3>
 
-        {/* Bottom row - pushed to bottom */}
         <div className="flex items-center justify-between mt-auto">
           {totalCalories ? (
             <span

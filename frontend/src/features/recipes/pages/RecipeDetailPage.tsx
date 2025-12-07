@@ -18,6 +18,11 @@ export function RecipeDetailPage() {
   const { data: recipe, isLoading, error } = useGetRecipeDetailQuery(recipeId)
 
   const [excludedIds, setExcludedIds] = useState<number[]>([])
+  const [imageError, setImageError] = useState(false)
+
+  useEffect(() => {
+    setImageError(false)
+  }, [recipe?.id])
 
   const handleToggleIngredient = (ingredientId: number) => {
     setExcludedIds((prev) =>
@@ -48,26 +53,6 @@ export function RecipeDetailPage() {
     )
   }, [recipe, excludedIds])
 
-  // Update page title and meta when recipe loads
-  useEffect(() => {
-    if (recipe) {
-      document.title = `${recipe.title} | NutriChef`
-
-      // Update meta description
-      const metaDescription = document.querySelector('meta[name="description"]')
-      if (metaDescription) {
-        const calories = recipe.totalCalories
-          ? `${Math.round(recipe.totalCalories)} calories`
-          : ''
-        const time = recipe.readyInMinutes
-          ? `Ready in ${recipe.readyInMinutes} min`
-          : ''
-        const description = [calories, time].filter(Boolean).join(' · ')
-        metaDescription.setAttribute('content', description || recipe.title)
-      }
-    }
-  }, [recipe])
-
   if (isLoading) {
     return <FullScreenLoader message={UI_MESSAGES.loadingRecipe} />
   }
@@ -96,7 +81,6 @@ export function RecipeDetailPage() {
   return (
     <div className="bg-gray-50 min-h-screen">
       <div className="max-w-7xl mx-auto p-6">
-        {/* Back link */}
         <Link
           to={APP_ROUTES.home}
           className="inline-flex items-center text-base text-green-700 font-semibold hover:underline focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2 rounded mb-4"
@@ -104,18 +88,20 @@ export function RecipeDetailPage() {
           {UI_MESSAGES.backToSearch}
         </Link>
 
-        {/* Two-column layout */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Left column - Recipe content */}
           <div className="lg:col-span-2 space-y-6">
-            {/* Hero image */}
             <div className="relative">
-              {recipe.image ? (
+              {recipe.image && !imageError ? (
                 <img
                   src={recipe.image}
                   alt={`${recipe.title} - Recipe photo`}
                   className="w-full h-96 object-cover rounded-lg"
+                  width={800}
+                  height={384}
                   loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                  onError={() => setImageError(true)}
                 />
               ) : (
                 <div className="w-full h-96 bg-orange-500 rounded-lg flex items-center justify-center">
@@ -126,7 +112,6 @@ export function RecipeDetailPage() {
               )}
             </div>
 
-            {/* Title and meta */}
             <div>
               <h1 className="text-3xl font-bold text-gray-900 mb-3">
                 {recipe.title}
@@ -146,7 +131,6 @@ export function RecipeDetailPage() {
               </div>
             </div>
 
-            {/* Overview */}
             {recipe.summary && (
               <section>
                 <h2 className="text-2xl font-semibold text-gray-900 mb-3">
@@ -159,7 +143,6 @@ export function RecipeDetailPage() {
               </section>
             )}
 
-            {/* Instructions */}
             {recipe.instructions && (
               <section>
                 <h2 className="text-2xl font-semibold text-gray-900 mb-3">
@@ -173,15 +156,12 @@ export function RecipeDetailPage() {
             )}
           </div>
 
-          {/* Right column - Nutrition & Ingredients */}
           <div className="space-y-6">
-            {/* Nutrition Facts Card */}
             <CaloriesSummary
               totalCalories={adjustedCalories}
               hasExclusions={excludedIds.length > 0}
             />
 
-            {/* Ingredients Card */}
             <div className="bg-white rounded-lg shadow p-6">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-xl font-semibold text-gray-900">

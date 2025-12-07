@@ -36,7 +36,6 @@ public class RecipeController {
 
     /**
      * Search for recipes based on a query and optional filters.
-     *
      * Example:
      * GET /api/recipes/search?query=pasta&excludeIngredients=cheese,tomato&number=10&offset=0
      */
@@ -55,10 +54,8 @@ public class RecipeController {
 
     /**
      * Exclude ingredients from a recipe and get updated total calories.
-     *
      * Endpoint:
      * POST /api/recipes/{id}/exclude
-     *
      * Body:
      * {
      *   "excludeIngredientIds": [11959, 1001]

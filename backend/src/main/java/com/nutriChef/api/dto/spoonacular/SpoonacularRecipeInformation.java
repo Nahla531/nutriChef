@@ -15,7 +15,6 @@ public record SpoonacularRecipeInformation(
         Integer readyInMinutes,
         Integer servings,
         String instructions,
-        List<SpoonacularExtendedIngredient> extendedIngredients,
         SpoonacularNutrition nutrition
 ) {}
 

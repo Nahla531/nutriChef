@@ -13,8 +13,11 @@ exports[`RecipeCard renders with image correctly 1`] = `
       <img
         alt="Chicken Pasta"
         class="w-full h-full object-cover"
+        decoding="async"
+        height="192"
         loading="lazy"
         src="https://example.com/pasta.jpg"
+        width="400"
       />
       <span
         aria-label="Ready in 30 minutes"

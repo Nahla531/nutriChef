@@ -22,7 +22,7 @@ exports[`IngredientList renders ingredients correctly 1`] = `
       <input
         aria-label="Exclude Chicken Breast"
         checked=""
-        class="mt-1 h-5 w-5 text-green-600 rounded focus:ring-2 focus:ring-green-600 focus:ring-offset-2 border-gray-400"
+        class="mt-1 h-5 w-5 text-green-600 rounded border-gray-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:ring-offset-2"
         id="ingredient-1"
         type="checkbox"
       />
@@ -60,7 +60,7 @@ exports[`IngredientList renders ingredients correctly 1`] = `
       <input
         aria-label="Exclude Pasta"
         checked=""
-        class="mt-1 h-5 w-5 text-green-600 rounded focus:ring-2 focus:ring-green-600 focus:ring-offset-2 border-gray-400"
+        class="mt-1 h-5 w-5 text-green-600 rounded border-gray-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:ring-offset-2"
         id="ingredient-2"
         type="checkbox"
       />
@@ -107,7 +107,7 @@ exports[`IngredientList renders with excluded ingredients correctly 1`] = `
     >
       <input
         aria-label="Include Chicken Breast"
-        class="mt-1 h-5 w-5 text-green-600 rounded focus:ring-2 focus:ring-green-600 focus:ring-offset-2 border-gray-400"
+        class="mt-1 h-5 w-5 text-green-600 rounded border-gray-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:ring-offset-2"
         id="ingredient-1"
         type="checkbox"
       />
@@ -145,7 +145,7 @@ exports[`IngredientList renders with excluded ingredients correctly 1`] = `
       <input
         aria-label="Exclude Pasta"
         checked=""
-        class="mt-1 h-5 w-5 text-green-600 rounded focus:ring-2 focus:ring-green-600 focus:ring-offset-2 border-gray-400"
+        class="mt-1 h-5 w-5 text-green-600 rounded border-gray-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:ring-offset-2"
         id="ingredient-2"
         type="checkbox"
       />

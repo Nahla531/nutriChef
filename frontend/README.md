@@ -1,73 +1,91 @@
-# React + TypeScript + Vite
+# NutriChef Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + TypeScript + Vite single‑page app for the NutriChef recipe and nutrition experience.
 
-Currently, two official plugins are available:
+It consumes the NutriChef backend API to provide search, recipe detail, and ingredient‑exclusion flows.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Tech Stack
 
-## React Compiler
+- React 19 + TypeScript
+- Vite
+- Redux Toolkit + RTK Query
+- React Router v7
+- Tailwind CSS
+- Jest + React Testing Library
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## How to Run (Locally)
 
-## Expanding the ESLint configuration
+From the repo root:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+```bash
+cd frontend
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+# Install dependencies (first time)
+yarn install
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Start dev server
+yarn dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The app will be available at `http://localhost:5173`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+By default it expects the backend at `http://localhost:8080` (via `VITE_API_BASE_URL`).
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Scripts
+
+```bash
+yarn dev           # Start Vite dev server
+yarn build         # Type-check and build for production
+yarn preview       # Preview built app
+yarn test          # Run Jest test suite
+yarn test:watch    # Jest in watch mode
+yarn test:coverage # Coverage report
+yarn test:update   # Update Jest snapshots
+yarn lint          # ESLint
+yarn lint:fix      # ESLint with auto-fix
+yarn clean         # Clean build artifacts
 ```
+
+## Environment
+
+The frontend reads its API base URL from `VITE_API_BASE_URL`:
+
+```bash
+VITE_API_BASE_URL=http://localhost:8080
+```
+
+When using Docker Compose this is injected automatically.  
+In pure local development you can set it via `.env` file in `frontend/` or your shell environment.
+
+## Project Structure
+
+```text
+frontend/
+├── src/
+│   ├── app/
+│   │   ├── config/     # API, routes
+│   │   ├── store.ts    # Redux store
+│   │   └── routes.tsx  # Top-level routes
+│   ├── features/
+│   │   ├── recipes/    # Search, detail, slices, components
+│   │   └── ui/         # Global UI slice
+│   └── shared/
+│       ├── components/ # Layout, feedback, boundaries, pages
+│       ├── utils/      # Helpers (error utils, sanitizers, etc.)
+│       ├── hooks/      # Reusable hooks
+│       └── services/   # Error logger
+├── jest.config.js
+├── vite.config.ts
+└── tailwind.config.js
+```
+
+## Testing
+
+```bash
+cd frontend
+yarn test          # Run all tests once
+yarn test:watch    # Watch mode
+yarn test:coverage # Coverage report (see coverage/lcov-report)
+```
+
+

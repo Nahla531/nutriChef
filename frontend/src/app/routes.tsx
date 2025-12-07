@@ -1,13 +1,21 @@
+import { lazy } from 'react'
 import { createBrowserRouter } from 'react-router-dom'
 
-import { ErrorTestPage } from '@/features/recipes/pages/ErrorTestPage'
-import { RecipeDetailPage } from '@/features/recipes/pages/RecipeDetailPage'
-import { SearchPage } from '@/features/recipes/pages/SearchPage'
 import { PageLayout } from '@/shared/components/layout/PageLayout'
-import { NotFoundPage } from '@/shared/components/pages/NotFoundPage'
 import { RouteErrorPage } from '@/shared/components/pages/RouteErrorPage'
 
 import { ROUTE_PATHS } from './config/routes'
+
+// Lazy load pages for code splitting
+const SearchPage = lazy(() =>
+  import('@/features/recipes/pages/SearchPage').then((m) => ({ default: m.SearchPage }))
+)
+const RecipeDetailPage = lazy(() =>
+  import('@/features/recipes/pages/RecipeDetailPage').then((m) => ({ default: m.RecipeDetailPage }))
+)
+const NotFoundPage = lazy(() =>
+  import('@/shared/components/pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
+)
 
 export const router = createBrowserRouter([
   {
@@ -22,11 +30,6 @@ export const router = createBrowserRouter([
       {
         path: ROUTE_PATHS.recipeDetail,
         element: <RecipeDetailPage />,
-        errorElement: <RouteErrorPage />,
-      },
-      {
-        path: '/error-test',
-        element: <ErrorTestPage />,
         errorElement: <RouteErrorPage />,
       },
       // 404 catch-all route - must be last

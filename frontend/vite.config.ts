@@ -17,12 +17,12 @@ export default defineConfig({
       },
     },
   },
-build: {
+  build: {
     target: 'esnext',
     sourcemap: false,
     cssCodeSplit: true,
     minify: 'esbuild',
-    reportCompressedSize: false
+    reportCompressedSize: false,
     rollupOptions: {
       output: {
         manualChunks(id) {

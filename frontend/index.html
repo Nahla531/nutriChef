@@ -3,7 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NutriChef</title>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' https://spoonacular.com https://*.spoonacular.com data:; font-src 'self' data:; connect-src 'self' http://localhost:8080 https://api.spoonacular.com; base-uri 'self'; form-action 'self';"
+    />
+      <meta
+              name="description"
+              content="NutriChef helps you find recipes, analyze nutrition, and instantly adjust calorie counts when excluding ingredients. Fast, simple, and healthy meal planning."
+      />
+      <title>NutriChef – Smart Recipe Search & Nutrition Insights</title>
+      <meta name="author" content="NutriChef Team" />
+
+      <!-- Preconnect for faster loading (Spoonacular images & API) -->
+      <link rel="preconnect" href="https://spoonacular.com" />
+      <link rel="preconnect" href="https://api.spoonacular.com" />
   </head>
   <body>
     <div id="root"></div>

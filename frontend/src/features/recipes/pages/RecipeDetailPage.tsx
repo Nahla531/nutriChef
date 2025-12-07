@@ -6,6 +6,7 @@ import { UI_MESSAGES } from '@/shared/constants/messages'
 import { ErrorMessage } from '@/shared/components/feedback/ErrorMessage'
 import { FullScreenLoader } from '@/shared/components/feedback/FullScreenLoader'
 import { getErrorMessage, getErrorTitle } from '@/shared/utils/errorUtils'
+import { sanitizeHtml } from '@/shared/utils/sanitizeHtml'
 
 import { useGetRecipeDetailQuery } from '../api/recipesApi'
 import { CaloriesSummary } from '../components/CaloriesSummary/CaloriesSummary'
@@ -20,6 +21,7 @@ export function RecipeDetailPage() {
   const [excludedIds, setExcludedIds] = useState<number[]>([])
   const [imageError, setImageError] = useState(false)
 
+  // Reset image error when recipe changes
   useEffect(() => {
     setImageError(false)
   }, [recipe?.id])
@@ -63,7 +65,7 @@ export function RecipeDetailPage() {
         <div className="max-w-7xl mx-auto p-6 space-y-4">
           <Link
             to={APP_ROUTES.home}
-            className="inline-flex items-center text-base text-green-700 font-semibold hover:underline focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2 rounded"
+            className="inline-flex items-center text-base text-green-700 font-semibold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:ring-offset-2 rounded"
           >
             {UI_MESSAGES.backToSearch}
           </Link>
@@ -138,7 +140,7 @@ export function RecipeDetailPage() {
                 </h2>
                 <div
                   className="text-base text-gray-800 leading-relaxed prose prose-base max-w-none"
-                  dangerouslySetInnerHTML={{ __html: recipe.summary }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeHtml(recipe.summary) }}
                 />
               </section>
             )}
@@ -150,7 +152,7 @@ export function RecipeDetailPage() {
                 </h2>
                 <div
                   className="text-base text-gray-800 leading-relaxed prose prose-base max-w-none"
-                  dangerouslySetInnerHTML={{ __html: recipe.instructions }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeHtml(recipe.instructions) }}
                 />
               </section>
             )}
@@ -170,7 +172,7 @@ export function RecipeDetailPage() {
                 {excludedIds.length > 0 && (
                   <button
                     onClick={handleResetExclusions}
-                    className="text-sm font-semibold text-green-700 hover:text-green-900 hover:underline focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2 rounded"
+                    className="text-sm font-semibold text-green-700 hover:text-green-900 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:ring-offset-2 rounded"
                   >
                     {UI_MESSAGES.resetAll}
                   </button>

@@ -36,7 +36,7 @@ export function IngredientList({
               id={`ingredient-${ingredient.id}`}
               checked={isChecked}
               onChange={() => onToggle(ingredient.id)}
-              className="mt-1 h-5 w-5 text-green-600 rounded focus:ring-2 focus:ring-green-600 focus:ring-offset-2 border-gray-400"
+              className="mt-1 h-5 w-5 text-green-600 rounded border-gray-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:ring-offset-2"
               aria-label={
                 isChecked
                   ? UI_MESSAGES.excludeIngredient(ingredient.name)

@@ -4,7 +4,7 @@ exports[`RecipeCard renders with image correctly 1`] = `
 <div>
   <a
     aria-labelledby="recipe-title-1"
-    class="bg-white rounded-lg shadow overflow-hidden hover:shadow-xl transition-all hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2 flex flex-col w-full group"
+    class="bg-surface rounded-lg shadow overflow-hidden hover:shadow-xl transition-all hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 flex flex-col w-full group"
     href="/recipes/1"
   >
     <div
@@ -34,12 +34,12 @@ exports[`RecipeCard renders with image correctly 1`] = `
     <div
       class="p-4 flex flex-col flex-1"
     >
-      <h3
-        class="font-semibold text-lg text-gray-900 mb-4 line-clamp-2 min-h-[3.5rem] group-hover:text-green-700 transition-colors"
+      <h2
+        class="font-semibold text-lg text-gray-900 mb-4 line-clamp-2 min-h-[3.5rem] group-hover:text-primary-strong transition-colors"
         id="recipe-title-1"
       >
         Chicken Pasta
-      </h3>
+      </h2>
       <div
         class="flex items-center justify-between mt-auto"
       >
@@ -50,7 +50,7 @@ exports[`RecipeCard renders with image correctly 1`] = `
           450 Cal
         </span>
         <span
-          class="text-green-700 text-sm font-semibold group-hover:text-green-900 group-hover:underline transition-colors"
+          class="text-primary-strong text-sm font-semibold group-hover:text-primary group-hover:underline transition-colors"
         >
           View Details →
         </span>
@@ -64,7 +64,7 @@ exports[`RecipeCard renders without image correctly 1`] = `
 <div>
   <a
     aria-labelledby="recipe-title-2"
-    class="bg-white rounded-lg shadow overflow-hidden hover:shadow-xl transition-all hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2 flex flex-col w-full group"
+    class="bg-surface rounded-lg shadow overflow-hidden hover:shadow-xl transition-all hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 flex flex-col w-full group"
     href="/recipes/2"
   >
     <div
@@ -95,12 +95,12 @@ exports[`RecipeCard renders without image correctly 1`] = `
     <div
       class="p-4 flex flex-col flex-1"
     >
-      <h3
-        class="font-semibold text-lg text-gray-900 mb-4 line-clamp-2 min-h-[3.5rem] group-hover:text-green-700 transition-colors"
+      <h2
+        class="font-semibold text-lg text-gray-900 mb-4 line-clamp-2 min-h-[3.5rem] group-hover:text-primary-strong transition-colors"
         id="recipe-title-2"
       >
         Vegetable Salad
-      </h3>
+      </h2>
       <div
         class="flex items-center justify-between mt-auto"
       >
@@ -111,7 +111,7 @@ exports[`RecipeCard renders without image correctly 1`] = `
           200 Cal
         </span>
         <span
-          class="text-green-700 text-sm font-semibold group-hover:text-green-900 group-hover:underline transition-colors"
+          class="text-primary-strong text-sm font-semibold group-hover:text-primary group-hover:underline transition-colors"
         >
           View Details →
         </span>

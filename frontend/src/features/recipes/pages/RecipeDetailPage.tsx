@@ -5,6 +5,7 @@ import { APP_ROUTES } from '@/app/config/routes'
 import { UI_MESSAGES } from '@/shared/constants/messages'
 import { ErrorMessage } from '@/shared/components/feedback/ErrorMessage'
 import { FullScreenLoader } from '@/shared/components/feedback/FullScreenLoader'
+import { NotFoundPage } from '@/shared/components/pages/NotFoundPage'
 import { getErrorMessage, getErrorTitle } from '@/shared/utils/errorUtils'
 import { sanitizeHtml } from '@/shared/utils/sanitizeHtml'
 
@@ -16,7 +17,11 @@ export function RecipeDetailPage() {
   const { id } = useParams<{ id: string }>()
   const recipeId = Number(id)
 
-  const { data: recipe, isLoading, error } = useGetRecipeDetailQuery(recipeId)
+  const isValidId = Number.isInteger(recipeId) && recipeId > 0
+
+  const { data: recipe, isLoading, error } = useGetRecipeDetailQuery(recipeId, {
+    skip: !isValidId,
+  })
 
   const [excludedIds, setExcludedIds] = useState<number[]>([])
   const [imageError, setImageError] = useState(false)
@@ -54,6 +59,10 @@ export function RecipeDetailPage() {
       0
     )
   }, [recipe, excludedIds])
+
+  if (!isValidId) {
+    return <NotFoundPage />
+  }
 
   if (isLoading) {
     return <FullScreenLoader message={UI_MESSAGES.loadingRecipe} />

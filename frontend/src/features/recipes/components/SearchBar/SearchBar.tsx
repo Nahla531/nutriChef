@@ -105,7 +105,7 @@ export function SearchBar({ onSearch, isLoading = false }: SearchBarProps) {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full bg-green-700 text-white font-semibold py-3 px-4 rounded-lg hover:bg-green-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
+            className="w-full bg-primary-strong text-white font-semibold py-3 px-4 rounded-lg hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-strong focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
           >
             {isLoading && <LoadingSpinner size="small" className="text-white" />}
             {isLoading ? UI_MESSAGES.searchingButton : UI_MESSAGES.searchButton}

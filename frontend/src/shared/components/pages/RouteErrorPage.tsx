@@ -6,10 +6,16 @@ import { UI_MESSAGES } from '@/shared/constants/messages'
 export function RouteErrorPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
-      <div className="bg-white rounded-lg shadow-lg p-8 max-w-md w-full text-center">
-        <div className="text-red-600 text-5xl mb-4">⚠️</div>
+      <section
+        aria-labelledby="route-error-title"
+        className="bg-white rounded-lg shadow-lg p-8 max-w-md w-full text-center"
+      >
+        <div className="text-danger text-5xl mb-4">⚠️</div>
 
-        <h1 className="text-2xl font-bold text-gray-900 mb-3">
+        <h1
+          id="route-error-title"
+          className="text-2xl font-bold text-gray-900 mb-3"
+        >
           {UI_MESSAGES.routeErrorTitle}
         </h1>
 
@@ -20,7 +26,7 @@ export function RouteErrorPage() {
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <button
             onClick={() => window.location.reload()}
-            className="bg-green-700 text-white font-semibold py-3 px-6 rounded-lg hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-green-700 focus:ring-offset-2 transition-colors"
+            className="bg-primary-strong text-white font-semibold py-3 px-6 rounded-lg hover:bg-primary focus:outline-none focus:ring-2 focus:ring-primary-strong focus:ring-offset-2 transition-colors"
           >
             {UI_MESSAGES.tryAgain}
           </button>
@@ -32,7 +38,7 @@ export function RouteErrorPage() {
             {UI_MESSAGES.goHome}
           </Link>
         </div>
-      </div>
+      </section>
     </div>
   )
 }

@@ -12,7 +12,7 @@ export function CaloriesSummary({
   const displayCalories = totalCalories ? Math.round(totalCalories) : 0
 
   return (
-    <div className="bg-white rounded-lg shadow p-6 border-t-4 border-yellow-500">
+    <div className="bg-surface rounded-lg shadow p-6 border-t-4 border-yellow-500">
       <div className="text-center">
         <h2 className="text-base font-semibold text-gray-800 mb-1">
           {UI_MESSAGES.nutritionFacts}

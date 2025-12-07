@@ -19,7 +19,7 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
     <Link
       to={APP_ROUTES.recipeDetail(id)}
       aria-labelledby={`recipe-title-${id}`}
-      className="bg-white rounded-lg shadow overflow-hidden hover:shadow-xl transition-all hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2 flex flex-col w-full group"
+      className="bg-surface rounded-lg shadow overflow-hidden hover:shadow-xl transition-all hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 flex flex-col w-full group"
     >
       <div className="relative h-48 w-full flex-shrink-0">
         {showPlaceholder ? (
@@ -57,12 +57,12 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
       </div>
 
       <div className="p-4 flex flex-col flex-1">
-        <h3
+        <h2
           id={`recipe-title-${id}`}
-          className="font-semibold text-lg text-gray-900 mb-4 line-clamp-2 min-h-[3.5rem] group-hover:text-green-700 transition-colors"
+          className="font-semibold text-lg text-gray-900 mb-4 line-clamp-2 min-h-[3.5rem] group-hover:text-primary-strong transition-colors"
         >
           {title}
-        </h3>
+        </h2>
 
         <div className="flex items-center justify-between mt-auto">
           {totalCalories ? (
@@ -76,7 +76,7 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
             <span />
           )}
 
-          <span className="text-green-700 text-sm font-semibold group-hover:text-green-900 group-hover:underline transition-colors">
+          <span className="text-primary-strong text-sm font-semibold group-hover:text-primary group-hover:underline transition-colors">
             {UI_MESSAGES.viewDetails}
           </span>
         </div>

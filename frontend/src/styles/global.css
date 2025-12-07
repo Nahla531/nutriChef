@@ -1,0 +1,27 @@
+/* Design tokens: CSS variables shared across the app */
+:root {
+  /* Layout / surfaces */
+  --color-bg: 248 250 252;          /* slate-50 */
+  --color-surface: 255 255 255;     /* white */
+
+  /* Brand / primary */
+  --color-primary: 22 163 74;       /* green-600 */
+  --color-primary-strong: 21 128 61;/* green-700 */
+  --color-primary-soft: 220 252 231;/* green-100 */
+
+  /* Semantic colors */
+  --color-danger: 220 38 38;        /* red-600 */
+  --color-danger-soft: 254 226 226; /* red-100 */
+
+  /* Text & borders */
+  --color-text-main: 17 24 39;      /* gray-900 */
+  --color-text-muted: 75 85 99;     /* gray-600 */
+  --color-border-subtle: 209 213 219; /* gray-300 */
+}
+
+body {
+  background-color: rgb(var(--color-bg));
+  color: rgb(var(--color-text-main));
+}
+
+

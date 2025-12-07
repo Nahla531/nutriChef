@@ -6,10 +6,16 @@ import { UI_MESSAGES } from '@/shared/constants/messages'
 export function NotFoundPage() {
   return (
     <div className="bg-gray-50 min-h-screen flex items-center justify-center px-4">
-      <div className="max-w-md w-full text-center">
-        <div className="text-8xl font-bold text-green-600 mb-4">404</div>
+      <section
+        aria-labelledby="not-found-title"
+        className="max-w-md w-full text-center"
+      >
+        <div className="text-8xl font-bold text-primary mb-4">404</div>
 
-        <h1 className="text-3xl font-bold text-gray-900 mb-3">
+        <h1
+          id="not-found-title"
+          className="text-3xl font-bold text-gray-900 mb-3"
+        >
           {UI_MESSAGES.notFoundTitle}
         </h1>
 
@@ -20,7 +26,7 @@ export function NotFoundPage() {
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link
             to={APP_ROUTES.home}
-            className="bg-green-700 text-white font-semibold py-3 px-6 rounded-lg hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-green-700 focus:ring-offset-2 transition-colors"
+            className="bg-primary-strong text-white font-semibold py-3 px-6 rounded-lg hover:bg-primary focus:outline-none focus:ring-2 focus:ring-primary-strong focus:ring-offset-2 transition-colors"
           >
             {UI_MESSAGES.backToSearch}
           </Link>
@@ -36,7 +42,7 @@ export function NotFoundPage() {
         <div className="mt-8 text-sm text-gray-600">
           <p>{UI_MESSAGES.notFoundHint}</p>
         </div>
-      </div>
+      </section>
     </div>
   )
 }

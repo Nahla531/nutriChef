@@ -85,7 +85,7 @@ export function RecipeDetailPage() {
       <div className="max-w-7xl mx-auto p-6">
         <Link
           to={APP_ROUTES.home}
-          className="inline-flex items-center text-base text-green-700 font-semibold hover:underline focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2 rounded mb-4"
+          className="inline-flex items-center text-base text-primary-strong font-semibold hover:underline focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded mb-4"
         >
           {UI_MESSAGES.backToSearch}
         </Link>
@@ -172,7 +172,7 @@ export function RecipeDetailPage() {
                 {excludedIds.length > 0 && (
                   <button
                     onClick={handleResetExclusions}
-                    className="text-sm font-semibold text-green-700 hover:text-green-900 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:ring-offset-2 rounded"
+                    className="text-sm font-semibold text-primary-strong hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded"
                   >
                     {UI_MESSAGES.resetAll}
                   </button>

@@ -64,7 +64,14 @@ make setup
 # 2. Copy environment file
 cp .env.example .env
 # Add your Spoonacular API key
+# Make sure the backend sees SPOONACULAR_API_KEY when running locally:
+# Either export it manually:
+export SPOONACULAR_API_KEY=your_real_key_here
 
+# Or load it from .env:
+set -a
+. ./.env
+set +a
 # 3. Start services
 make start
 

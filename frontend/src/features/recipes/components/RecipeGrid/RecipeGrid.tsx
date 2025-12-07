@@ -22,7 +22,14 @@ export function RecipeGrid({
   const isEmpty = recipes.length === 0 && !isLoading
 
   return (
-    <section aria-label={UI_MESSAGES.recipeResults}>
+    <section aria-labelledby="recipe-results-heading">
+      <h2
+        id="recipe-results-heading"
+        className="text-xl font-semibold text-gray-900 mb-4 text-center"
+      >
+        {UI_MESSAGES.recipeResults}
+      </h2>
+
       <div
         role="status"
         className="sr-only"

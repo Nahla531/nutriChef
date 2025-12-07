@@ -43,9 +43,9 @@ export class ErrorBoundary extends Component<
         <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
           <div
             role="alert"
-            className="bg-white rounded-lg shadow-lg p-8 max-w-md w-full text-center"
+            className="bg-surface rounded-lg shadow-lg p-8 max-w-md w-full text-center"
           >
-            <div className="text-red-600 text-5xl mb-4">⚠️</div>
+            <div className="text-danger text-5xl mb-4">⚠️</div>
 
             <h1 className="text-2xl font-bold text-gray-900 mb-3">
               {UI_MESSAGES.routeErrorTitle}
@@ -58,7 +58,7 @@ export class ErrorBoundary extends Component<
             <div className="flex flex-col gap-3">
               <button
                 onClick={this.handleReset}
-                className="w-full bg-green-700 text-white font-semibold py-3 px-4 rounded-lg hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-green-700 focus:ring-offset-2 transition-colors"
+                className="w-full bg-primary-strong text-white font-semibold py-3 px-4 rounded-lg hover:bg-primary focus:outline-none focus:ring-2 focus:ring-primary-strong focus:ring-offset-2 transition-colors"
               >
                 {UI_MESSAGES.tryAgain}
               </button>

@@ -145,16 +145,15 @@ class RecipeServiceTest {
     void getRecipeDetail_whenRecipeIdNull_shouldThrowException() {
         long recipeId = 999L;
         SpoonacularRecipeInformation external = new SpoonacularRecipeInformation(
-                null,
+                null,   // id
                 "Title",
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null
+                null,   // image
+                null,   // summary
+                null,   // sourceUrl
+                null,   // readyInMinutes
+                null,   // servings
+                null,   // instructions
+                null    // nutrition
         );
         when(spoonacularClient.getRecipeInformation(recipeId)).thenReturn(external);
 
@@ -299,7 +298,7 @@ class RecipeServiceTest {
 
         return new SpoonacularRecipeInformation(
                 id, title, "image.jpg", "Summary", "source.com",
-                30, 4, "Instructions", null, nutrition
+                30, 4, "Instructions", nutrition
         );
     }
 }

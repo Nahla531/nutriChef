@@ -129,6 +129,41 @@ See `backend/README.md` for full backend details.
 
 See `frontend/README.md` for component and testing details.
 
+## 🤖 AI Assistance & Process
+
+I did the initial setup myself, then used AI as a **pair‑programmer** for the rest of the work:
+
+- **Structure & boilerplate**: Generating folders, files, DTOs, Redux slices, RTK Query endpoints, and repeated UI patterns.
+- **Tests & docs**: Writing JUnit tests (backend) and Jest/RTL tests (frontend) from detailed prompts, refining documentation, and iterating via back‑and‑forth questions.
+- **Tooling & infra**: Helping design the `Dockerfile`, `docker-compose.yml`, and `Makefile`, plus planning features and refactors before coding.
+- **Styling & Tailwind**: Guiding me through Tailwind (which I hadn’t used before) to build accessible, responsive layouts using the right utilities and CSS variables.
+- **Review & iteration**: I deliberately challenged AI with different models and prompts, searched for better context, and asked it to **review, rethink, and question** earlier code and design decisions instead of just accepting the first answer.
+
+I also used browser devtools (Lighthouse, axe, heading‑mapping tools) together with AI to identify accessibility and performance issues and suggest targeted fixes.
+
+## 🎨 Design & Technology Choices
+
+- **Styling**: Tailwind CSS + CSS custom properties (`--color-*`) for fast, responsive styling and centralized theming.
+- **Routing & performance**: React Router with **lazy‑loaded routes** and manual chunk splitting in Vite to keep bundles small.
+- **Build**: Vite with **Terser** for stronger JS compression and tree‑shaking‑friendly defaults.
+- **Frontend architecture**: TypeScript for type safety; Redux Toolkit + RTK Query for API fetching and UI state, following Redux Toolkit best practices.
+- **Backend**: Spring Boot REST API using Jakarta Validation for request validation and JUnit tests for controllers, services, and error handling.
+
+## 🚧 What Could Be Improved Next
+
+- **Backend error handling**: Refine how external API errors vs. domain errors are reported, and return more user‑friendly messages.
+- **Tooling**: Improve Node/Yarn version management (e.g. Corepack, nvm, or Volta) so the correct Yarn 4 version is enforced consistently across machines and CI.
+- **Frontend quality**: Add end‑to‑end tests (E2E) to cover UI flows, accessibility, and styling across browsers; invest more time in UI/UX design decisions.
+- **Caching**:
+  - **Client (already implemented)**: RTK Query caches recipe detail responses in memory, and `getRecipeDetail` is configured with `keepUnusedDataFor: 300`, so navigating back and forth to the same recipe within a few minutes is already instant.
+  - **Client (future)**: Persist the RTK Query cache (e.g. to localStorage) or tune cache policies for real usage patterns.
+  - **Server (future)**: Cache Spoonacular responses for popular recipes to reduce external calls and improve latency.
+
+## 🔮 Future Directions
+
+- **Smarter search & filters**: Add more advanced filters (diet, cuisine, time, calories) to the search experience.
+- **AI‑powered recipe suggestions**: Use AI to interpret “what’s in my fridge” (free‑text or structured ingredient lists) and match or rank recipes from the Spoonacular API based on available ingredients, missing items, or dietary goals.
+
 ## 🐳 Docker Details
 
 **Backend Image:** Multi-stage build with Maven + OpenJDK 21 (Alpine)

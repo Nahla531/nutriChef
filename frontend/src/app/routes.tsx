@@ -6,7 +6,6 @@ import { RouteErrorPage } from '@/shared/components/pages/RouteErrorPage'
 
 import { ROUTE_PATHS } from './config/routes'
 
-// Lazy load pages for code splitting
 const SearchPage = lazy(() =>
   import('@/features/recipes/pages/SearchPage').then((m) => ({ default: m.SearchPage }))
 )

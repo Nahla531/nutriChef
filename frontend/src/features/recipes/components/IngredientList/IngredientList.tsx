@@ -23,14 +23,14 @@ export function IngredientList({
 
   return (
     <ul className="space-y-3 max-h-96 overflow-y-auto" role="list">
-      {ingredients.map((ingredient) => {
+      {ingredients.map((ingredient, index) => {
         const isChecked = !excludedIds.includes(ingredient.id)
         const displayCalories = ingredient.calories
           ? Math.round(ingredient.calories)
           : 0
 
         return (
-          <li key={ingredient.id} className="flex items-start gap-3">
+          <li key={`${ingredient.id}-${index}`} className="flex items-start gap-3">
             <input
               type="checkbox"
               id={`ingredient-${ingredient.id}`}

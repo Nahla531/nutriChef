@@ -1,13 +1,13 @@
-import { useMemo, useState, useEffect } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 
 import { UI_MESSAGES } from '@/shared/constants/messages'
-import { ErrorMessage } from '@/shared/components/feedback/ErrorMessage'
 import { LoadingSpinner } from '@/shared/components/feedback/LoadingSpinner'
+import { ErrorMessage } from '@/shared/components/feedback/ErrorMessage'
 import { getErrorMessage, getErrorTitle } from '@/shared/utils/errorUtils'
 
 import { useSearchRecipesQuery } from '../api/recipesApi'
-import { RecipeGrid } from '../components/RecipeGrid/RecipeGrid'
 import { SearchBar } from '../components/SearchBar/SearchBar'
+import { RecipeGrid } from '../components/RecipeGrid/RecipeGrid'
 import type { RecipeBasic } from '../types'
 
 const RESULTS_PER_PAGE = 10
@@ -29,13 +29,13 @@ export function SearchPage() {
     { skip: !query.trim() }
   )
 
-  const handleSearch = (newQuery: string, newExcludeList: string[]) => {
+  const handleSearch = useCallback((newQuery: string, newExcludeList: string[]) => {
     setQuery(newQuery)
     setExcludeList(newExcludeList)
     setOffset(0)
     setPreviousResults([])
     setHasSearched(true)
-  }
+  }, [])
 
   const handleLoadMore = () => {
     if (data?.results) {
@@ -60,15 +60,6 @@ export function SearchPage() {
   const handleRetry = () => {
     handleSearch(query, excludeList)
   }
-
-  // Update page title based on search
-  useEffect(() => {
-    if (query && hasSearched) {
-      document.title = `${query} - Recipes | NutriChef`
-    } else {
-      document.title = 'Find Healthy Recipes | NutriChef'
-    }
-  }, [query, hasSearched])
 
   return (
     <div className="max-w-7xl mx-auto p-6 space-y-8">
@@ -106,7 +97,7 @@ export function SearchPage() {
           </button>
 
           <p className="text-base text-gray-700 mt-3 font-medium">
-            Showing {allRecipes.length} of {data.totalResults} recipes
+            Showing {allRecipes.length} of {data?.totalResults ?? 0} recipes
           </p>
         </div>
       )}

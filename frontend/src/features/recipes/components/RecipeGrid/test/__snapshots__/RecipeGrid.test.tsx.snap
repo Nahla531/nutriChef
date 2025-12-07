@@ -1,0 +1,156 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`RecipeGrid renders empty state correctly 1`] = `
+<div>
+  <section
+    aria-labelledby="recipe-results-heading"
+  >
+    <h2
+      class="text-xl font-semibold text-gray-900 mb-4 text-center"
+      id="recipe-results-heading"
+    >
+      Recipe results
+    </h2>
+    <div
+      aria-atomic="true"
+      aria-live="polite"
+      class="sr-only"
+      role="status"
+    >
+      0 recipes found
+    </div>
+    <ul
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+      role="list"
+    />
+    <div
+      class="text-center py-12"
+    >
+      <p
+        class="text-lg text-gray-700"
+      >
+        No recipes found. Try a different search.
+      </p>
+    </div>
+  </section>
+</div>
+`;
+
+exports[`RecipeGrid renders loading skeletons correctly 1`] = `
+<div>
+  <section
+    aria-labelledby="recipe-results-heading"
+  >
+    <h2
+      class="text-xl font-semibold text-gray-900 mb-4 text-center"
+      id="recipe-results-heading"
+    >
+      Recipe results
+    </h2>
+    <div
+      aria-atomic="true"
+      aria-live="polite"
+      class="sr-only"
+      role="status"
+    >
+      Loading recipes...
+    </div>
+    <ul
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+      role="list"
+    >
+      <li>
+        <div
+          data-testid="recipe-card-skeleton"
+        >
+          Loading recipe...
+        </div>
+      </li>
+      <li>
+        <div
+          data-testid="recipe-card-skeleton"
+        >
+          Loading recipe...
+        </div>
+      </li>
+      <li>
+        <div
+          data-testid="recipe-card-skeleton"
+        >
+          Loading recipe...
+        </div>
+      </li>
+    </ul>
+  </section>
+</div>
+`;
+
+exports[`RecipeGrid renders recipes correctly 1`] = `
+<div>
+  <section
+    aria-labelledby="recipe-results-heading"
+  >
+    <h2
+      class="text-xl font-semibold text-gray-900 mb-4 text-center"
+      id="recipe-results-heading"
+    >
+      Recipe results
+    </h2>
+    <div
+      aria-atomic="true"
+      aria-live="polite"
+      class="sr-only"
+      role="status"
+    >
+      2 recipes found
+    </div>
+    <ul
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+      role="list"
+    >
+      <li>
+        <div
+          data-testid="recipe-card"
+        >
+          <div
+            data-testid="recipe-title"
+          >
+            Chicken Pasta
+          </div>
+          <div
+            data-testid="recipe-calories"
+          >
+            450
+          </div>
+          <div
+            data-testid="recipe-image"
+          >
+            has-image
+          </div>
+        </div>
+      </li>
+      <li>
+        <div
+          data-testid="recipe-card"
+        >
+          <div
+            data-testid="recipe-title"
+          >
+            Vegetable Salad
+          </div>
+          <div
+            data-testid="recipe-calories"
+          >
+            200
+          </div>
+          <div
+            data-testid="recipe-image"
+          >
+            no-image
+          </div>
+        </div>
+      </li>
+    </ul>
+  </section>
+</div>
+`;

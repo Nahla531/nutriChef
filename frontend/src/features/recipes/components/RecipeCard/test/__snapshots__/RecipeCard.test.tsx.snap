@@ -1,0 +1,122 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`RecipeCard renders with image correctly 1`] = `
+<div>
+  <a
+    aria-labelledby="recipe-title-1"
+    class="bg-surface rounded-lg shadow overflow-hidden hover:shadow-xl transition-all hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 flex flex-col w-full group"
+    href="/recipes/1"
+  >
+    <div
+      class="relative h-48 w-full flex-shrink-0"
+    >
+      <img
+        alt="Chicken Pasta"
+        class="w-full h-full object-cover"
+        decoding="async"
+        height="192"
+        loading="lazy"
+        src="https://example.com/pasta.jpg"
+        width="400"
+      />
+      <span
+        aria-label="Ready in 30 minutes"
+        class="absolute top-2 right-2 bg-white px-3 py-1.5 rounded-full text-sm font-bold text-gray-900 shadow-md"
+      >
+        <time
+          datetime="PT30M"
+        >
+          🕐 
+          30 min
+        </time>
+      </span>
+    </div>
+    <div
+      class="p-4 flex flex-col flex-1"
+    >
+      <h2
+        class="font-semibold text-lg text-gray-900 mb-4 line-clamp-2 min-h-[3.5rem] group-hover:text-primary-strong transition-colors"
+        id="recipe-title-1"
+      >
+        Chicken Pasta
+      </h2>
+      <div
+        class="flex items-center justify-between mt-auto"
+      >
+        <span
+          aria-label="450 calories"
+          class="bg-yellow-100 text-yellow-900 px-3 py-1.5 rounded-full text-sm font-bold border border-yellow-300"
+        >
+          450 Cal
+        </span>
+        <span
+          class="text-primary-strong text-sm font-semibold group-hover:text-primary group-hover:underline transition-colors"
+        >
+          View Details →
+        </span>
+      </div>
+    </div>
+  </a>
+</div>
+`;
+
+exports[`RecipeCard renders without image correctly 1`] = `
+<div>
+  <a
+    aria-labelledby="recipe-title-2"
+    class="bg-surface rounded-lg shadow overflow-hidden hover:shadow-xl transition-all hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 flex flex-col w-full group"
+    href="/recipes/2"
+  >
+    <div
+      class="relative h-48 w-full flex-shrink-0"
+    >
+      <div
+        aria-hidden="true"
+        class="w-full h-full bg-orange-500 flex items-center justify-center"
+      >
+        <span
+          class="text-white text-4xl font-bold"
+        >
+          V
+        </span>
+      </div>
+      <span
+        aria-label="Ready in 15 minutes"
+        class="absolute top-2 right-2 bg-white px-3 py-1.5 rounded-full text-sm font-bold text-gray-900 shadow-md"
+      >
+        <time
+          datetime="PT15M"
+        >
+          🕐 
+          15 min
+        </time>
+      </span>
+    </div>
+    <div
+      class="p-4 flex flex-col flex-1"
+    >
+      <h2
+        class="font-semibold text-lg text-gray-900 mb-4 line-clamp-2 min-h-[3.5rem] group-hover:text-primary-strong transition-colors"
+        id="recipe-title-2"
+      >
+        Vegetable Salad
+      </h2>
+      <div
+        class="flex items-center justify-between mt-auto"
+      >
+        <span
+          aria-label="200 calories"
+          class="bg-yellow-100 text-yellow-900 px-3 py-1.5 rounded-full text-sm font-bold border border-yellow-300"
+        >
+          200 Cal
+        </span>
+        <span
+          class="text-primary-strong text-sm font-semibold group-hover:text-primary group-hover:underline transition-colors"
+        >
+          View Details →
+        </span>
+      </div>
+    </div>
+  </a>
+</div>
+`;

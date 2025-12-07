@@ -1,0 +1,132 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`CaloriesSummary renders with calories correctly 1`] = `
+<div>
+  <div
+    class="bg-surface rounded-lg shadow p-6 border-t-4 border-yellow-500"
+  >
+    <div
+      class="text-center"
+    >
+      <h2
+        class="text-base font-semibold text-gray-800 mb-1"
+      >
+        Nutrition Facts
+      </h2>
+      <p
+        class="text-sm text-gray-600 mb-4"
+      >
+        per serving
+      </p>
+      <div
+        class="mb-2"
+      >
+        <div
+          class="text-5xl font-bold text-yellow-700"
+        >
+          450
+        </div>
+        <div
+          class="text-sm uppercase tracking-wide text-gray-700 font-medium"
+        >
+          Calories
+        </div>
+      </div>
+      <p
+        class="text-sm text-gray-600 mt-4"
+      >
+        Breakdown estimates based on ingredients.
+      </p>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`CaloriesSummary renders with exclusions correctly 1`] = `
+<div>
+  <div
+    class="bg-surface rounded-lg shadow p-6 border-t-4 border-yellow-500"
+  >
+    <div
+      class="text-center"
+    >
+      <h2
+        class="text-base font-semibold text-gray-800 mb-1"
+      >
+        Nutrition Facts
+      </h2>
+      <p
+        class="text-sm text-gray-600 mb-4"
+      >
+        per serving
+      </p>
+      <div
+        class="mb-2"
+      >
+        <div
+          class="text-5xl font-bold text-yellow-700"
+        >
+          350
+        </div>
+        <div
+          class="text-sm uppercase tracking-wide text-gray-700 font-medium"
+        >
+          Calories
+        </div>
+      </div>
+      <p
+        class="text-sm text-green-700 font-medium italic mt-3"
+      >
+        Adjusted based on exclusions
+      </p>
+      <p
+        class="text-sm text-gray-600 mt-4"
+      >
+        Breakdown estimates based on ingredients.
+      </p>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`CaloriesSummary renders with null calories correctly 1`] = `
+<div>
+  <div
+    class="bg-surface rounded-lg shadow p-6 border-t-4 border-yellow-500"
+  >
+    <div
+      class="text-center"
+    >
+      <h2
+        class="text-base font-semibold text-gray-800 mb-1"
+      >
+        Nutrition Facts
+      </h2>
+      <p
+        class="text-sm text-gray-600 mb-4"
+      >
+        per serving
+      </p>
+      <div
+        class="mb-2"
+      >
+        <div
+          class="text-5xl font-bold text-yellow-700"
+        >
+          0
+        </div>
+        <div
+          class="text-sm uppercase tracking-wide text-gray-700 font-medium"
+        >
+          Calories
+        </div>
+      </div>
+      <p
+        class="text-sm text-gray-600 mt-4"
+      >
+        Breakdown estimates based on ingredients.
+      </p>
+    </div>
+  </div>
+</div>
+`;
